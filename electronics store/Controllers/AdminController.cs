@@ -47,7 +47,7 @@ namespace electronics_store.Controllers
 
             if (productId == "newProduct")
             {
-                _productRepository.createProduct(name, description, price, count, category, category.Id);
+                await _productRepository.createProduct(name, description, price, count, category, category.Id);
 
                 return StatusCode(StatusCodes.Status200OK, new Response { Status = "Success", Message = $"successful created product" });
             }
@@ -59,7 +59,7 @@ namespace electronics_store.Controllers
                     return StatusCode(StatusCodes.Status400BadRequest, new Response { Status = "Error_1", Message = "Invalid product Id" });
                 }
 
-                _productRepository.updateProduct(existProduct, name, description, price, count, category, category.Id);
+                await _productRepository.updateProduct(existProduct, name, description, price, count, category, category.Id);
 
                 return StatusCode(StatusCodes.Status200OK, new Response { Status = "Success", Message = "successful updated product" });
             }
@@ -127,7 +127,7 @@ namespace electronics_store.Controllers
         }
 
         [HttpPost]
-        [Route("deleteProduct")]
+        [Route("deleteCategory")]
         public async Task<IActionResult> DeleteCategory(HelperTransferModel model)
         {
 

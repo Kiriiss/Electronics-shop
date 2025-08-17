@@ -42,8 +42,7 @@
 .form-input {
     padding: 10px;
     font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+
     width: 55%;
     box-sizing: border-box;
     transition: border-color 0.3s ease;
@@ -58,16 +57,18 @@
     .form-input::placeholder {
         color: #999;
     }
-
-/* Стили для select, чтобы он соответствовал input */
-select.form-input {
-    appearance: none; /* Убираем стандартный стиль браузера */
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="%23333" d="M7 10l5 5 5-5z"/></svg>') no-repeat right 10px center;
-    background-size: 12px;
-    padding-right: 30px; /* Место для стрелки */
+.select-category, .change-category, .change-product, .select-product {
+    padding: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    width: 100%
 }
 
-/* Стили для кнопки */
+    .select-category:hover, .change-category:hover, .change-product:hover, .select-product:hover {
+        background-color: #007bff;
+        cursor: pointer
+    }
 

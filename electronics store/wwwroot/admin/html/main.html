@@ -21,15 +21,20 @@
                 <input type="text" placeholder="Название" id="productName">
                 <input type="text" placeholder="Описание" id="productDescription">
                 <input type="number" placeholder="Цена" id="productPrice">
-                <input type="number" placeholder="Количество" id="productCount">               
-                <div id="productCategoryId" class="form-input">
-                    Выберите категорию
-                    <div class="category-values" hidden="hidden"></div>
+                <input type="number" placeholder="Количество" id="productCount">
+                <div id="productCategoryId" class="form-input" onclick="loadCategories()">
+                    <div class="change-category">Выберите категорию</div>
+                    <div class="category-values"></div>
                 </div>
-                <span hidden="hidden" id=""></span>
+                <span hidden="hidden" id="value-category"></span>
             </div>
             <button onclick="updateOrCreateProduct()">Сохранить</button>
 
+            <div id="productId" class="form-input" onclick="loadAllProducts()">
+                <div class="change-product">Выберите продукт</div>
+                <div class="product-values"></div>
+            </div>
+            <span hidden="hidden" id="value-product"></span>
             <button class="danger nav-item active" onclick="deleteProduct()">Удалить продукт</button>
         </section>
 
@@ -54,7 +59,7 @@
     </main>
 
     <footer id="footer"></footer>
-    <script src="../../admin/js/main.js"></script>
-    <script src="../../common/common.js"></script>
+    <script src="../../admin/js/main.js" charset="UTF-8"></script>
+    <script src="../../common/common.js" charset="UTF-8"></script>
 </body>
 </html>

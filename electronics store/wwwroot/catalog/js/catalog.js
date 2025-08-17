@@ -6,7 +6,7 @@ async function loadCategories() {
         const data = await response.json();
         const categoriesList = document.getElementById('categories');
 
-        data.categories.forEach(category => {
+        data.categories.$values.forEach(category => {
             const li = document.createElement('li');
             const button = document.createElement('button');
             button.textContent = category.name;
@@ -22,9 +22,14 @@ async function loadCategories() {
 
 async function loadAllProducts() {
     try {
-        const response = await fetch(`${apiBase}getAllProduct`, { method: 'GET' });
+        const response = await fetch(`${apiBase}getAllProduct`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
         const data = await response.json();
-        displayProducts(data.products);
+        displayProducts(data.$values);
     } catch (error) {
         console.error('Ошибка загрузки продуктов:', error);
     }
@@ -58,9 +63,9 @@ function displayProducts(products) {
             card.innerHTML = `
                         <h3>${product.productName}</h3>
                         <p>${product.description}</p>
-                        <p class="price">Цена: ${product.Price} руб.</p>
-                        <p class="count">В наличии: ${product.Count} шт.</p>
-                        <p class="category">Категория: ${product.CategoryName}</p>
+                        <p class="price">Цена: ${product.price} руб.</p>
+                        <p class="count">В наличии: ${product.count} шт.</p>
+                        <p class="category">Категория: ${product.categoryName}</p>
                     `;
             card.addEventListener('click', () => loadProductDetails(product.productId));
             productsContainer.appendChild(card);

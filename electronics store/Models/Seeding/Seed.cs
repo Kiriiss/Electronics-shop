@@ -9,20 +9,26 @@ namespace electronics_store.Models.Seeding
 {
     public class Seed
     {
-
         private readonly ApplicationDbContext _dbContext;
         private readonly UserManager<User> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IProductRepository _productRepository;
-        public Seed(UserManager<User> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IProductRepository productRepository)
+
+        public Seed(UserManager<User> userManager, RoleManager<IdentityRole> roleManager,
+                    ApplicationDbContext dbContext, IProductRepository productRepository)
         {
-            _dbContext = dbContext;
-            _userManager = userManager;
-            _roleManager = roleManager;
-            _productRepository = productRepository;
+            _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+            _userManager = userManager ?? throw new ArgumentNullException(nameof(userManager));
+            _roleManager = roleManager ?? throw new ArgumentNullException(nameof(roleManager));
+            _productRepository = productRepository ?? throw new ArgumentNullException(nameof(productRepository));
         }
-        public  async void Initialize()
+
+        public async Task Initialize()
         {
+            // Применяем миграции, чтобы убедиться, что база данных создана
+            await _dbContext.Database.MigrateAsync();
+
+            // Сидирование Increments
             if (!_dbContext.Increments.Any())
             {
                 var nInc = new Increments
@@ -30,12 +36,10 @@ namespace electronics_store.Models.Seeding
                     Id = "1"
                 };
                 _dbContext.Increments.Add(nInc);
-                await _dbContext.SaveChangesAsync();
             }
 
 
-
-            // Create roles if not already role with that name exists
+            // Создание ролей
             string[] roles = new string[] { "Admin", "User" };
             foreach (string role in roles)
             {
@@ -43,41 +47,34 @@ namespace electronics_store.Models.Seeding
                 {
                     await _roleManager.CreateAsync(new IdentityRole(role));
                 }
-
             }
 
-            if (!_dbContext.Users.Any())
+            // Создание администратора
+            if (!_userManager.Users.Any())
             {
-
-                User admin = new User()
+                var admin = new User
                 {
                     FirstName = "Vlad",
                     VatherName = "-",
                     LastName = "Kiris",
                     UserName = "Kiris",
                     Email = "vlad123123v@yandex.ru",
-                    Phone = "89918076622",
+                    PhoneNumber = "89918076622"
                 };
 
+                var result = await _userManager.CreateAsync(admin, "12345Vv!");
+                if (!result.Succeeded)
+                {
+                    throw new Exception($"Ошибка создания администратора: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+                }
 
-                var result = await _userManager.CreateAsync(
-                        admin,
-                        "12345Vv");
-
-
-                await _dbContext.SaveChangesAsync();
-
-
-                // Ensure admin privileges
                 await _userManager.AddToRoleAsync(admin, "Admin");
-
-                var confirmToken3 = await _userManager.GenerateEmailConfirmationTokenAsync(admin);
-                await _userManager.ConfirmEmailAsync(admin, confirmToken3);
-
-                await _dbContext.SaveChangesAsync();
-
+                var confirmToken = await _userManager.GenerateEmailConfirmationTokenAsync(admin);
+                await _userManager.ConfirmEmailAsync(admin, confirmToken);
             }
+
+            // Сохраняем все изменения в базе данных
+            await _dbContext.SaveChangesAsync();
         }
-           
     }
 }

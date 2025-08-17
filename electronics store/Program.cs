@@ -55,7 +55,25 @@ builder.Services.AddControllers()
 
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var dbContext = services.GetRequiredService<ApplicationDbContext>();
+        var userManager = services.GetRequiredService<UserManager<User>>();
+        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        var productRepository = services.GetRequiredService<IProductRepository>();
 
+        var seeder = new Seed(userManager, roleManager, dbContext, productRepository);
+        await seeder.Initialize();
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Ошибка при выполнении сидирования");
+    }
+}
 app.UseCors("ClientPermission");
 app.UseHttpsRedirection();
 app.UseStaticFiles();

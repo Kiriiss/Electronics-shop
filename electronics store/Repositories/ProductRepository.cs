@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Xml.Linq;
-
+using System;
+using System.Threading.Tasks;
 namespace electronics_store.Repositories
 {
     public class ProductRepository : IProductRepository
@@ -19,8 +20,16 @@ namespace electronics_store.Repositories
         public async Task createProduct(string Name, string Description, int Price, int Count, Category category, string CategoryId)
         {
             var increments = _dbContext.Increments.First();
+            if (increments == null)
+            {
+                throw new Exception("Increments record not found.");
+            }
             increments.incProdcut += 1;
+
+            _dbContext.Increments.Update(increments);
+
             int newProductId = increments.incProdcut;
+            Console.WriteLine($"Increments.Id = {increments.Id}");
 
             var product = new Product
             {
@@ -35,7 +44,17 @@ namespace electronics_store.Repositories
             };
 
             await _dbContext.Products.AddAsync(product);
-            await _dbContext.SaveChangesAsync();
+            try
+            {
+                await _dbContext.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("❌ Ошибка при сохранении:");
+                Console.WriteLine(ex.Message);
+                Console.WriteLine(ex.InnerException?.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
 
         }
 

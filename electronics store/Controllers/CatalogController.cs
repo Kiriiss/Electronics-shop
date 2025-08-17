@@ -40,7 +40,7 @@ namespace electronics_store.Controllers
                })
                .ToListAsync();
 
-            return Ok(new { products });
+            return Ok(products );
         }
 
         [HttpPost]

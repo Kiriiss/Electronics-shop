@@ -1,10 +1,64 @@
+//import { loadAllProducts } from "././catalog/js/catalog.js"
+
+
+async function loadAllProducts() {
+    try {
+        const response = await fetch(`Catalog/getAllProduct`, {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch products: ${response.status}`);
+        }
+
+        const products = await response.json();
+        const productValues = document.getElementsByClassName('product-values')[0];
+        const productList = products.$values || products;
+
+        if (!productValues) {
+            console.error("Элемент с классом 'product-values' не найден");
+            return;
+        }
+        if (productValues && productValues.textContent.trim()) {
+            productValues.innerText = ""
+            productValues.innerHTML = ""
+        } else {
+            productValues.innerHTML = '';
+            productList.forEach(product => {
+                const option = document.createElement('div');
+                option.value = product.productId;
+                option.className = 'select-product';
+                option.textContent = product.productName;
+                option.onclick = () => {
+                    setValueProduct(product.productId, product.productName);
+                    productValues.parentElement.classList.remove('active');
+                };
+                productValues.appendChild(option);
+            });
+        }
+    } catch (error) {
+        console.error('Ошибка загрузки продуктов:', error);
+    }
+}
+
 function showPanel(panelId) {
     document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
     document.getElementById(panelId).classList.remove('hidden');
 }
-async function setValueCategory(id) {
+async function setValueProduct(id, name) {
+    var valueProduct = document.getElementById("value-product")
+    valueProduct.setAttribute("value", id)
+    var changeProduct = document.querySelector(".change-product")
+    changeProduct.innerText = name
+
+}
+async function setValueCategory(id, name) {
     var valueCategory = document.getElementById("value-category")
-    valueCategory.value = id
+    valueCategory.setAttribute("value", id)
+    var changeCategory = document.querySelector(".change-category")
+    changeCategory.innerText = name
+
 }
 
 async function loadCategories() {
@@ -19,17 +73,24 @@ async function loadCategories() {
         }
 
         const categories = await response.json();
-        const select = document.getElementById("productCategoryId");
+        const categoryValues = document.getElementsByClassName("category-values")[0];
 
         const categoryList = categories.categoriesNames.$values;
+        if (categoryValues && categoryValues.textContent.trim()) {
+            categoryValues.innerText = ""
+            categoryValues.innerHTML = ""
+        } else {
+            categoryValues.innerHTML = ""
+            categoryList.forEach(category => {
+                const option = document.createElement("div");
+                option.value = category.id;
+                option.className = "select-category"
+                option.textContent = category.name;
+                option.onclick = () => setValueCategory(category.id , category.name)
+                categoryValues.appendChild(option);
 
-        categoryList.forEach(category => {
-            const option = document.createElement("option");
-            option.value = category.id; 
-            option.className = "select-category"
-            option.textContent = category.name; 
-            select.appendChild(option);
-        });
+            });
+        }
 
     } catch (error) {
         console.error("Error loading categories:", error);
@@ -38,18 +99,19 @@ async function loadCategories() {
 
 
 async function updateOrCreateProduct() {
+    var valueCategory = document.getElementById("value-category")
     const model = {
-        Info1: "newProduct", // или другое значение для productId
+        Info1: "newProduct",
         Info2: document.getElementById("productName").value,
         Info3: document.getElementById("productDescription").value,
-        Info4: document.getElementById("productCategoryId").value,
-        Info5: "", // заполните, если нужно, или оставьте пустым
+        Info4: valueCategory.getAttribute("value"),
+        Info5: "", 
         Number1: parseInt(document.getElementById("productPrice").value),
         Number2: parseInt(document.getElementById("productCount").value),
-        Bool: false, // укажите нужное значение
-        Bool1: false, // укажите нужное значение
-        Bool2: false, // укажите нужное значение
-        Bool3: false  // укажите нужное значение
+        Bool: false, 
+        Bool1: false, 
+        Bool2: false, 
+        Bool3: false  
     };
 
     const res = await fetch("/Admin/updateOrCreateProduct", {
@@ -64,16 +126,18 @@ async function updateOrCreateProduct() {
 
 async function deleteProduct() {
     const model = {
-        info1: document.getElementById("productId").value
+        info1: document.getElementById("value-product").getAttribute("value"),
     };
 
-    const res = await fetch("/deleteProduct", {
+    const res = await fetch("Admin/deleteProduct", {
         method: "POST",
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(model)
     });
 
     const result = await res.json();
+    var textpr = "change product"
+    document.querySelector(".change-product").textContent = textpr
     alert(result.message);
 }
 
@@ -106,7 +170,9 @@ async function deleteCategory() {
     });
 
     const result = await res.json();
+    document.querySelector(".change-product").innerText="Выбрать продукт"
     alert(result.message);
+
 }
 
 async function loadUsers() {
@@ -127,7 +193,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showPanel("products");
     loadUsers();
 });
-document.getElementById("productCategoryId").addEventListener("focus", loadCategories);
 
 document.querySelectorAll("select.select-category").forEach(select => {
     select.addEventListener("change", () => setValueCategory(select.id));
