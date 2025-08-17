@@ -1,0 +1,73 @@
+.admin-content {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+    .panel input, .panel button {
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .panel button {
+        background-color: #007bff;
+        color: white;
+    }
+
+        .panel button:hover {
+            background-color: #0056b3;
+        }
+
+    .panel .danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+        .panel .danger:hover {
+            background-color: #a71d2a;
+        }
+
+.hidden {
+    display: none;
+}
+.form-input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 55%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+    .form-input:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    .form-input::placeholder {
+        color: #999;
+    }
+
+/* Стили для select, чтобы он соответствовал input */
+select.form-input {
+    appearance: none; /* Убираем стандартный стиль браузера */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="%23333" d="M7 10l5 5 5-5z"/></svg>') no-repeat right 10px center;
+    background-size: 12px;
+    padding-right: 30px; /* Место для стрелки */
+}
+
+/* Стили для кнопки */
+

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../../admin/css/main.css">
+    <link rel="stylesheet" href="../../common/common.css">
+    <title>Admin</title>
+</head>
+<body>
+    <nav class="top-nav" id="get-menu">
+    </nav>
+
+    <main class="admin-content">
+        <section id="products" class="panel hidden">
+            <h2>Управление продуктами</h2>
+            <div id="product-form">
+                <!-- Поля для создания/обновления продукта -->
+                <input type="text" placeholder="Название" id="productName">
+                <input type="text" placeholder="Описание" id="productDescription">
+                <input type="number" placeholder="Цена" id="productPrice">
+                <input type="number" placeholder="Количество" id="productCount">               
+                <div id="productCategoryId" class="form-input">
+                    Выберите категорию
+                    <div class="category-values" hidden="hidden"></div>
+                </div>
+                <span hidden="hidden" id=""></span>
+            </div>
+            <button onclick="updateOrCreateProduct()">Сохранить</button>
+
+            <button class="danger nav-item active" onclick="deleteProduct()">Удалить продукт</button>
+        </section>
+
+        <section id="categories" class="panel hidden">
+            <h2>Управление категориями</h2>
+            <div id="category-form">
+                <!-- Поля для создания/обновления категории -->
+                <input type="text" placeholder="ID категории (или 'newCategory')" id="categoryId">
+                <input type="text" placeholder="Название" id="categoryName">
+                <input type="text" placeholder="Описание" id="categoryDescription">
+                <button onclick="updateOrCreateCategory()">Сохранить</button>
+            </div>
+            <button class="danger" onclick="deleteCategory()">Удалить категорию</button>
+        </section>
+
+        <section id="users" class="panel hidden">
+            <h2>Пользователи</h2>
+            <div id="usersList">
+                <!-- Заполняется через JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer"></footer>
+    <script src="../../admin/js/main.js"></script>
+    <script src="../../common/common.js"></script>
+</body>
+</html>
