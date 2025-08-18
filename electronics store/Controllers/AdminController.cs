@@ -69,6 +69,7 @@ namespace electronics_store.Controllers
         [Route("updateOrCreateCategory")]
         public async Task<IActionResult> UpdateOrCreateCategory(HelperTransferModel model)
         {
+
             string categoryId = model.Info1;
             string name = model.Info2;
             string description = model.Info3;
@@ -76,7 +77,7 @@ namespace electronics_store.Controllers
             if (categoryId == "newCategory")
             {
                 var increments = _dbContext.Increments.First();
-                increments.intCategory += 1;
+                increments.intCategory +=1;
                 int newCategoryId = increments.intCategory;
 
                 var newCategory = new Category

@@ -38,16 +38,19 @@
             <button class="danger nav-item active" onclick="deleteProduct()">Удалить продукт</button>
         </section>
 
-        <section id="categories" class="panel hidden">
+        <section id="categorie" class="panel">
             <h2>Управление категориями</h2>
             <div id="category-form">
-                <!-- Поля для создания/обновления категории -->
-                <input type="text" placeholder="ID категории (или 'newCategory')" id="categoryId">
-                <input type="text" placeholder="Название" id="categoryName">
-                <input type="text" placeholder="Описание" id="categoryDescription">
-                <button onclick="updateOrCreateCategory()">Сохранить</button>
+                <input type="text" placeholder="Название категории" id="categoryName">
+                <input type="text" placeholder="Описание категории" id="categoryDescription">
             </div>
-            <button class="danger" onclick="deleteCategory()">Удалить категорию</button>
+            <button onclick="updateOrCreateCategory()">Сохранить</button>
+            <div id="categoryId" class="form-input" onclick="loadCategories(true)">
+                <div class="change-category-for-delete-category">Выберите категорию</div>
+                <div class="category-values-for-delete-category"></div>
+            </div>
+            <span hidden="hidden" id="value-category-for-delete-category"></span>
+            <button class="danger nav-item" onclick="deleteCategory()">Удалить категорию</button>
         </section>
 
         <section id="users" class="panel hidden">

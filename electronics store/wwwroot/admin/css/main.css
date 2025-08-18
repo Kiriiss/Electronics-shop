@@ -57,7 +57,7 @@
     .form-input::placeholder {
         color: #999;
     }
-.select-category, .change-category, .change-product, .select-product {
+.select-category, .change-category, .change-product, .select-product, .change-category-for-delete-category {
     padding: 5px;
     font-size: 16px;
     border: 1px solid #ccc;

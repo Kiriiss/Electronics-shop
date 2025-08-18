@@ -1,11 +1,11 @@
-//import { loadAllProducts } from "././catalog/js/catalog.js"
+﻿//import { loadAllProducts } from "././catalog/js/catalog.js"
 
 
 async function loadAllProducts() {
     try {
         const response = await fetch(`Catalog/getAllProduct`, {
             method: 'GET',
-            headers: { 'Content-Type': 'application/json' }
+            headers: { 'Content-Type': 'application/json; charset=utf-8' }
         });
 
         if (!response.ok) {
@@ -17,7 +17,7 @@ async function loadAllProducts() {
         const productList = products.$values || products;
 
         if (!productValues) {
-            console.error("������� � ������� 'product-values' �� ������");
+            console.error("Элемент с классом 'product-values' не найден");
             return;
         }
         if (productValues && productValues.textContent.trim()) {
@@ -29,7 +29,7 @@ async function loadAllProducts() {
                 const option = document.createElement('div');
                 option.value = product.productId;
                 option.className = 'select-product';
-                option.textContent = product.productName;
+                option.textContent = `${product.productName} ${product.price} рублей`;
                 option.onclick = () => {
                     setValueProduct(product.productId, product.productName);
                     productValues.parentElement.classList.remove('active');
@@ -38,12 +38,12 @@ async function loadAllProducts() {
             });
         }
     } catch (error) {
-        console.error('������ �������� ���������:', error);
+        console.error('Ошибка загрузки продуктов:', error);
     }
 }
 
 function showPanel(panelId) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+    //document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
     document.getElementById(panelId).classList.remove('hidden');
 }
 async function setValueProduct(id, name) {
@@ -53,19 +53,25 @@ async function setValueProduct(id, name) {
     changeProduct.innerText = name
 
 }
-async function setValueCategory(id, name) {
-    var valueCategory = document.getElementById("value-category")
-    valueCategory.setAttribute("value", id)
-    var changeCategory = document.querySelector(".change-category")
-    changeCategory.innerText = name
-
+async function setValueCategory(id, name, forDeleteCategory = false) {
+    if (forDeleteCategory) {
+        var valueCategory = document.getElementById("value-category-for-delete-category")
+        valueCategory.setAttribute("value", id)
+        var changeCategory = document.querySelector(".change-category-for-delete-category")
+        changeCategory.innerText = name
+    } else {
+        var valueCategory = document.getElementById("value-category")
+        valueCategory.setAttribute("value", id)
+        var changeCategory = document.querySelector(".change-category")
+        changeCategory.innerText = name
+    }
 }
 
-async function loadCategories() {
+async function loadCategories(forDeleteCategory = false) {
     try {
         const response = await fetch("Catalog/getAllNameWithIdCategory", {
             method: "GET",
-            headers: { "Content-Type": "application/json" }
+            headers: { "Content-Type": "application/json; charset=utf-8" }
         });
 
         if (!response.ok) {
@@ -73,7 +79,14 @@ async function loadCategories() {
         }
 
         const categories = await response.json();
-        const categoryValues = document.getElementsByClassName("category-values")[0];
+        let categoryValues
+
+        if (forDeleteCategory) {
+            categoryValues = document.getElementsByClassName("category-values-for-delete-category")[0];
+
+        } else {
+            categoryValues = document.getElementsByClassName("category-values")[0];
+        }
 
         const categoryList = categories.categoriesNames.$values;
         if (categoryValues && categoryValues.textContent.trim()) {
@@ -86,7 +99,14 @@ async function loadCategories() {
                 option.value = category.id;
                 option.className = "select-category"
                 option.textContent = category.name;
-                option.onclick = () => setValueCategory(category.id , category.name)
+                if (forDeleteCategory) {
+                    option.onclick = () => setValueCategory(category.id, category.name , true)
+
+                } else {
+                    option.onclick = () => setValueCategory(category.id, category.name)
+
+                }
+
                 categoryValues.appendChild(option);
 
             });
@@ -136,11 +156,48 @@ async function deleteProduct() {
     });
 
     const result = await res.json();
-    var textpr = "change product"
+    var textpr = "Изменить продукт"
     document.querySelector(".change-product").textContent = textpr
     alert(result.message);
 }
+async function updateOrCreateCategory() {
+    const categoryId = document.getElementById('value-category-admin')?.getAttribute('value') || 'newCategory';
+    const categoryName = document.getElementById('categoryName').value;
+    const description = document.getElementById('categoryDescription').value;
 
+    if (!categoryName || !description) {
+        alert('Заполните все поля формы');
+        return;
+    }
+
+    try {
+        const response = await fetch(`Admin/updateOrCreateCategory`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify({
+                Info1: categoryId,
+                Info2: categoryName,
+                Info3: description
+            })
+        });
+        const data = await response.json();
+        if (response.ok) {
+            alert(data.Message || 'Категория успешно сохранена');
+            //loadCategoriesForAdmin(); // Обновляем список категорий
+            loadCategories(); // Обновляем меню категорий
+            document.getElementById('categoryName').value = '';
+            document.getElementById('categoryDescription').value = '';
+            document.querySelector('#categoryId .change-category').innerText = 'Выберите категорию';
+            document.getElementById('value-category-admin').setAttribute('value', '');
+        } else {
+            alert(data.Message || 'Ошибка при сохранении категории');
+        }
+    } catch (error) {
+        console.error('Ошибка при сохранении категории:', error);
+        alert('Ошибка при сохранении категории');
+    }
+}
+/*
 async function updateOrCreateCategory() {
     const model = {
         info1: document.getElementById("categoryId").value,
@@ -157,20 +214,20 @@ async function updateOrCreateCategory() {
     const result = await res.json();
     alert(result.message);
 }
-
+*/
 async function deleteCategory() {
     const model = {
-        info1: document.getElementById("categoryId").value
+        info1: document.getElementById("value-category-for-delete-category").getAttribute("value")
     };
 
-    const res = await fetch("/deleteProduct", { // ��, � ���� ��� ������ deleteProduct
+    const res = await fetch("Admin/deleteCategory", { 
         method: "POST",
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(model)
     });
 
     const result = await res.json();
-    document.querySelector(".change-product").innerText="������� �������"
+    document.querySelector(".change-product").innerText="Выбрать продукт"
     alert(result.message);
 
 }
@@ -184,7 +241,7 @@ async function loadUsers() {
         <div class="user-card">
             <h4>${u.userName}</h4>
             <p>Email: ${u.email}</p>
-            <p>������� � �������: ${u.basket?.basketItems?.length || 0}</p>
+            <p>Товаров в корзине: ${u.basket?.basketItems?.length || 0}</p>
         </div>
     `).join('');
 }
