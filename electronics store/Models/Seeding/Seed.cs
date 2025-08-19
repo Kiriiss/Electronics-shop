@@ -48,9 +48,9 @@ namespace electronics_store.Models.Seeding
                     await _roleManager.CreateAsync(new IdentityRole(role));
                 }
             }
-
+            var adminUser = await _userManager.GetUsersInRoleAsync("Admin");
             // Создание администратора
-            if (!_userManager.Users.Any())
+            if (!adminUser.Any())
             {
                 var admin = new User
                 {
@@ -59,7 +59,7 @@ namespace electronics_store.Models.Seeding
                     LastName = "Kiris",
                     UserName = "Kiris",
                     Email = "vlad123123v@yandex.ru",
-                    PhoneNumber = "89918076622"
+                    Phone = "89918076622"
                 };
 
                 var result = await _userManager.CreateAsync(admin, "12345Vv!");

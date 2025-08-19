@@ -67,7 +67,7 @@
     width: 100%
 }
 
-    .select-category:hover, .change-category:hover, .change-product:hover, .select-product:hover {
+    .select-category:hover, .change-category:hover, .change-product:hover, .select-product:hover, .change-category-for-delete-category:hover{
         background-color: #007bff;
         cursor: pointer
     }

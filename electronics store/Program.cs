@@ -39,6 +39,12 @@ builder.Services.AddIdentity<User, IdentityRole>(options => options.SignIn.Requi
                 .AddDefaultTokenProviders()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = IdentityConstants.ApplicationScheme;
+    options.DefaultChallengeScheme = IdentityConstants.ApplicationScheme;
+});
+
 builder.Services.AddScoped<RoleManager<IdentityRole>>();
 builder.Services.AddScoped<SignInManager<User>>();
 builder.Services.AddScoped<UserManager<User>>();
@@ -81,7 +87,7 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
-
+app.UseAuthentication();
 app.UseStaticFiles();
 
 app.MapControllerRoute(
@@ -103,6 +109,22 @@ app.Map("/privacy", () => {
 app.Map("/", () => {
     var mimeType = "text/html";
     var path = @"catalog/html/catalog.html";
+    return Results.File(path, contentType: mimeType);
+});
+app.Map("/register", () => {
+    var mimeType = "text/html";
+    var path = @"authenticate/html/register.html";
+    return Results.File(path, contentType: mimeType);
+});
+app.Map("/login", () => {
+    var mimeType = "text/html";
+    var path = @"authenticate/html/login.html";
+    return Results.File(path, contentType: mimeType);
+});
+
+app.Map("/profile", () => {
+    var mimeType = "text/html";
+    var path = @"user/html/profile.html";
     return Results.File(path, contentType: mimeType);
 });
 app.Run();

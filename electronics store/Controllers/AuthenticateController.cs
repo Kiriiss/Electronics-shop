@@ -107,6 +107,48 @@ namespace electronics_store.Controllers
             return StatusCode(StatusCodes.Status401Unauthorized, new Response { Status = "Error", Message = "Incorrect data" }); ;
         }
 
-    
+        [HttpPost]
+        [Route("register")]
+        public async Task<IActionResult> Register([FromBody] HelperTransferModel model)
+        {
+            var user = new User
+            {
+                FirstName = model.Info1,
+                VatherName = model.Info2,
+                LastName = model.Info3,
+                Phone = model.Info4,
+                Email = model.Info5,
+                UserName = model.Info1,
+            };
+            var result = await _userManager.CreateAsync(user, model.Info6); 
+            if (result.Succeeded)
+            {   
+                var confirmToken = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+                await _userManager.ConfirmEmailAsync(user, confirmToken);
+                return Ok(new Response { Status = "Success", Message = "registration success" });
+            }
+            return StatusCode(StatusCodes.Status400BadRequest, new Response { Status = "Error", Message = result.Errors.FirstOrDefault()?.Description ?? "Registration failed" });
+        }
+
+        [HttpGet]
+        [Route("isauth")]
+        public async Task<IActionResult> IsAuth()
+        {
+            if (User.Identity.IsAuthenticated)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                bool isAdmin = await _userManager.IsInRoleAsync(user, "Admin"); // Если роли настроены
+                return Ok(new { isLoggedIn = true, isAdmin });
+            }
+            return Ok(new { isLoggedIn = false, isAdmin = false });
+        }
+
+        [HttpPost]
+        [Route("logout")]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+            return Ok(new Response { Status = "Success", Message = "Logout success" });
+        }
     }
 }

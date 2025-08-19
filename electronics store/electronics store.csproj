@@ -10,11 +10,10 @@
   <ItemGroup>
     <Folder Include="wwwroot\admin\html\" />
     <Folder Include="wwwroot\admin\css\" />
-    <Folder Include="wwwroot\user\" />
     <Folder Include="Migrations\" />
     <Folder Include="Servises\" />
     <Folder Include="wwwroot\jayout\" />
-    <Folder Include="wwwroot\authenticate\" />
+    <Folder Include="wwwroot\basket\" />
   </ItemGroup>
 
   <ItemGroup>

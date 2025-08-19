@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link rel="stylesheet" href="../../authenticate/css/register.css">
+    <link rel="stylesheet" href="../../common/common.css">
+</head>
+<body>
+    <nav class="top-nav" id="get-menu">
+    </nav>
+    <div class="register-container">
+        <div class="reg-container" id="reg-form">
+            <h2>Регистрация</h2>
+            <input type="text" placeholder="Имя" id="firstName">
+            <input type="text" placeholder="Отчество" id="vatherName">
+            <input type="text" placeholder="Фамилия" id="lastName">
+            <input type="tel" placeholder="Телефон" id="phone">
+            <input type="email" placeholder="Email" id="email">
+            <input type="password" placeholder="Пароль" id="password">
+            <button onclick="registerUser()">Зарегистрироваться</button>
+            <a href="#" onclick="switchToLogin()">Авторизация</a>
+        </div>
+    </div>
+    <footer id="footer"></footer>
+    <script src="../../authenticate/js/register.js" charset="UTF-8"></script>
+    <script src="../../common/common.js" charset="UTF-8"></script>
+</body>
+</html>

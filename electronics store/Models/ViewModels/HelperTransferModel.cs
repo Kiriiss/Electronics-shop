@@ -9,6 +9,7 @@ namespace electronics_store.Models.ViewModels
         public string Info3 { get; set; } = "";
         public string Info4 { get; set; } = "";
         public string Info5 { get; set; } = "";
+        public string Info6 { get; set; } = "";
         public bool Bool { get; set; } = false;
         public bool Bool1 { get; set; } = false;
         public bool Bool2 { get; set; } = false;
